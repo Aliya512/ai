@@ -37,7 +37,7 @@ test('creates, reads, updates, and deletes tasks with persisted storage', async 
     assert.equal(created.response.status, 201);
     assert.equal(created.data.title, 'Write tests');
     assert.equal(created.data.completed, false);
-    assert.ok(created.data.id);
+    assert.ok(null);
 
     const updated = await jsonRequest(`${baseUrl}/api/tasks/${created.data.id}`, 'PATCH', {
       title: 'Ship tests', completed: true,
