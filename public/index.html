@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f6f2">
+    <title>Daymark | Tasks for today</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="wordmark" href="/" aria-label="Daymark home"><span class="mark" aria-hidden="true">D</span> daymark</a>
+        <p class="today-label" id="today-label"></p>
+      </header>
+
+      <section class="workspace" aria-labelledby="page-title">
+        <div class="intro">
+          <p class="eyebrow">A clear page, a clear mind</p>
+          <h1 id="page-title">Today, in focus.</h1>
+          <p class="subtitle">One thing at a time is still progress.</p>
+        </div>
+
+        <form class="add-form" id="add-form">
+          <label class="visually-hidden" for="new-task">Add a task</label>
+          <input id="new-task" name="title" type="text" maxlength="140" placeholder="What needs doing?" autocomplete="off" required>
+          <button class="add-button" type="submit"><span aria-hidden="true">+</span> Add task</button>
+        </form>
+
+        <div class="list-toolbar">
+          <div class="filters" role="tablist" aria-label="Filter tasks">
+            <button class="filter is-active" type="button" role="tab" aria-selected="true" data-filter="all">All <span id="all-count">0</span></button>
+            <button class="filter" type="button" role="tab" aria-selected="false" data-filter="active">To do <span id="active-count">0</span></button>
+            <button class="filter" type="button" role="tab" aria-selected="false" data-filter="completed">Done <span id="completed-count">0</span></button>
+          </div>
+          <p class="remaining" id="remaining-count">0 left</p>
+        </div>
+
+        <p class="notice" id="notice" role="status" aria-live="polite"></p>
+        <ul class="task-list" id="task-list" aria-label="Tasks"></ul>
+        <div class="empty-state" id="empty-state" hidden>
+          <span class="empty-mark" aria-hidden="true">/</span>
+          <h2 id="empty-title">A fresh start.</h2>
+          <p id="empty-copy">Add a task above and make today yours.</p>
+        </div>
+        <footer class="list-footer"><span class="footer-dot" aria-hidden="true"></span> Your list is saved on this device.</footer>
+      </section>
+    </main>
+
+    <dialog class="edit-dialog" id="edit-dialog" aria-labelledby="edit-title">
+      <form id="edit-form">
+        <p class="eyebrow">Make a change</p>
+        <h2 id="edit-title">Edit task</h2>
+        <label for="edit-task">Task name</label>
+        <input id="edit-task" name="title" type="text" maxlength="140" required>
+        <div class="dialog-actions">
+          <button class="text-button" type="button" id="cancel-edit">Cancel</button>
+          <button class="add-button" type="submit">Save changes</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
