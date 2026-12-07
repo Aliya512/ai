@@ -1,0 +1,57 @@
+name: Test, build, and containerize
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run tests
+        run: npm test
+
+  build:
+    name: Build app package
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Package app
+        run: npm run build
+      - name: Upload app package
+        uses: actions/upload-artifact@v4
+        with:
+          name: daymark-app-package
+          path: dist/*.tgz
+          if-no-files-found: error
+
+  containerize:
+    name: Build container image
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Download app package
+        uses: actions/download-artifact@v4
+        with:
+          name: daymark-app-package
+          path: dist
+      - name: Build Docker image
+        run: docker build --tag daymark-todo:${{ github.sha }} .

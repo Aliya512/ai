@@ -3,7 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "description": "A small, persistent Node.js todo app",
+  "files": [
+    "server.js",
+    "public/"
+  ],
   "scripts": {
+    "build": "node -e \"require('node:fs').mkdirSync('dist', { recursive: true })\" && npm pack --pack-destination dist",
     "start": "node server.js",
     "test": "node --test"
   },
